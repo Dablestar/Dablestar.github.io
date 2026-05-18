@@ -20,7 +20,7 @@ function App() {
     <>
       <BrowserRouter>
       <ScrollToTop />
-        <div className={`page flex flex-col pb-25 min-h-screen flex-1 lg:${isNavHover ? "!ml-75" : "!ml-40"} transition-all duration-300 ease-in-out`}>
+        <div className={`page flex flex-col pb-25 min-h-screen flex-1 ${isNavHover ? "lg:!ml-75" : "lg:!ml-40"} transition-all duration-300 ease-in-out`}>
           <NavBar setNavHover={setNavHover}/>
           <div className="flex-grow w-full px-5 left-0 mx-auto pt-17 lg:flex-col lg:pt-5">
             <Routes>
