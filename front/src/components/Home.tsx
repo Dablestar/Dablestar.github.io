@@ -1,14 +1,14 @@
 function Home(){
    return(
       <div className="w-full">
-         <div className="welcomeText">
-            <span className="welcomeText w-full text-4xl align-center font-regular">Welcome!</span>
+         <div className="welcomeText w-full text-4xl align-center font-regular">
+            <span>Welcome!</span>
          </div>
-         <p className="description text-xl font-thin !mt-5 lg:hidden">This is my portfolio a.k.a personal webpage. <br/> 
+         <p className="description text-md font-thin !mt-5 lg:hidden ">This is my portfolio a.k.a personal webpage. <br/> 
             Press the button on the right top to navigate</p>
-            <p className="description text-xl font-thin !mt-5 hidden lg:block">This is my portfolio a.k.a personal webpage. <br/> 
+            <p className="description text-md font-thin !mt-5 hidden lg:block lg:text-xl">This is my portfolio a.k.a personal webpage. <br/> 
             Press the buttons on the left bar to navigate</p>
-         <p className="techStackDescription text-xl font-thin">Made with: React Typescript, Tailwind CSS, Express.js</p>
+         <p className="techStackDescription text-md font-thin">Made with: React Typescript, Tailwind CSS, Express.js</p>
 
          
          <hr className="!mt-5"/>
