@@ -1,52 +1,65 @@
 function Home(){
    return(
       <div className="w-full">
-         <div className="welcomeText">
-            <span className="welcomeText w-full text-4xl align-center font-regular">Welcome!</span>
+         <div className="welcomeText w-full text-4xl align-center font-regular">
+            <span>Welcome!</span>
          </div>
-         <p className="description text-xl font-thin !mt-5 lg:hidden">This is my portfolio a.k.a personal webpage. <br/> 
+         <p className="description text-md font-thin !mt-5 lg:hidden ">This is my portfolio a.k.a personal webpage. <br/> 
             Press the button on the right top to navigate</p>
-            <p className="description text-xl font-thin !mt-5 hidden lg:block">This is my portfolio a.k.a personal webpage. <br/> 
+            <p className="description text-md font-thin !mt-5 hidden lg:block lg:text-xl">This is my portfolio a.k.a personal webpage. <br/> 
             Press the buttons on the left bar to navigate</p>
-         <p className="techStackDescription text-xl font-thin">Made with: React Typescript, Tailwind CSS, Express.js</p>
+         <p className="techStackDescription text-md font-thin">Made with: React Typescript, Tailwind CSS, Express.js</p>
 
          
          <hr className="!mt-5"/>
-         <h2 className="text-2xl font-regular">Update Log</h2> 
-         <div className="updateLog grid grid-cols-3 gap-4 place-items-center w-full mt-5">
-            <div className="versions font-regular xl:text-2xl lg:text-xl md:text-lg sm:text-sm">
-               <ul>
-                  <li>v1.0.0</li>
-                  <li>v1.0.1</li>
-                  <li>v1.0.2</li>
-                  <li>v1.0.3</li>
-                  <li>v1.0.4</li>
-                  <li>v1.0.5</li>
-                  <li>v1.0.6</li>
-               </ul>
-            </div>
-            <div className="updateContents">
-               <ul className="updateList whitespace-nowrap font-thin text-pretty xl:text-2xl lg:text-xl md:text-lg sm:text-sm">
-                  <li>Initial Release</li>
-                  <li>Added Scroll Restoration</li>
-                  <li>Changed Profile Pic & Updated Threads</li>
-                  <li>Connecting Firestore</li>
-                  <li>Fixing Navigation Animation and Scroll Issue</li>
-                  <li>Added Projects Menu</li>
-                  <li>Applied Responsive Design to Navigation Menu and Home</li>
-               </ul>
-            </div>
-            <div className="updateDates">
-               <ul className="updateDates font-thin xl:text-2xl lg:text-xl md:text-lg sm:text-sm">
-                  <li>2025-09-15</li>
-                  <li>2025-09-16</li>
-                  <li>2026-02-18</li>
-                  <li>2026-03-27</li>
-                  <li>2026-04-22</li>
-                  <li>2026-04-30</li>
-                  <li>2026-05-18</li>
-               </ul>
-            </div>
+         <h2 className="text-2xl font-semibold mt-5">Update Log</h2> 
+         <div className="updateLog gap-4 place-items-center mt-5">
+            <table className="versions w-full text-center xl:text-2xl lg:text-xl md:text-lg sm:text-sm">
+               <thead className="h-10 font-regular border-b border-gray-600">
+                  <tr>
+                     <th>Version</th>
+                     <th>Update</th>
+                     <th>Date</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.0</td>
+                     <td className="font-thin">Initial Release</td>
+                     <td className="font-thin">2025-09-15</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.1</td>
+                     <td className="font-thin">Added Scroll Restoration</td>
+                     <td className="font-thin">2025-09-16</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.2</td>
+                     <td className="font-thin">Changed Profile Pic & Updated Threads</td>
+                     <td className="font-thin">2026-02-18</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.3</td>
+                     <td className="font-thin">Connecting Firestore</td>
+                     <td className="font-thin">2026-03-27</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.4</td>
+                     <td className="font-thin">Fixing Navigation Animation and Scroll Issue</td>
+                     <td className="font-thin">2026-04-22</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.5</td>
+                     <td className="font-thin">Added Projects Menu</td>
+                     <td className="font-thin">2026-04-30</td>
+                  </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.6</td>
+                     <td className="font-thin">Applied Responsive Design to Navigation Menu and Home</td>
+                     <td className="font-thin">2026-05-18</td>
+                  </tr>
+               </tbody>
+            </table>
          </div>
       </div>
    ) 
