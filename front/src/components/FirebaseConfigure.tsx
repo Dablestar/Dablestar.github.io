@@ -28,18 +28,20 @@ export async function getIpAddress(): Promise<string> {
 }
 
 export async function getCommentList(): Promise<UserComment[]> {
-    console.log("Fetching comments from Firestore...");
-    console.log(firebaseConfig)
     const querySnapshot = await getDocs(collection(db, "threadList"));
-    console.log("Fetched comments, number of documents:", querySnapshot.size);
-    return querySnapshot.docs.map((doc) => {
-        const data = doc.data();
-        return {
-            name: data.name,
-            date: data.date,
-            comment: data.comment
-        };
-    });
+    if(querySnapshot){
+        console.log("Fetched comments, number of documents:", querySnapshot.size);
+        return querySnapshot.docs.map((doc) => {
+            const data = doc.data();
+            return {
+                name: data.name,
+                date: data.date,
+                comment: data.comment
+            };
+        });
+    }else{
+        return [];
+    }
 }
 
 export async function uploadComment(comment: InternalComment) {
