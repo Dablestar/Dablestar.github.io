@@ -16,6 +16,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 export async function getIpAddress(): Promise<string> {
+    console.log("Attempting to fetch IP address...");
     const response = await fetch("https://api.ipify.org?format=json");
     console.log("Fetching IP address, response status:", response.status);
     if (!response.ok) {
@@ -27,6 +28,8 @@ export async function getIpAddress(): Promise<string> {
 }
 
 export async function getCommentList(): Promise<UserComment[]> {
+    console.log("Fetching comments from Firestore...");
+    console.log(firebaseConfig)
     const querySnapshot = await getDocs(collection(db, "threadList"));
     console.log("Fetched comments, number of documents:", querySnapshot.size);
     return querySnapshot.docs.map((doc) => {

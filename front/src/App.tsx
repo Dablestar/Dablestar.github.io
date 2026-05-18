@@ -6,6 +6,7 @@ import NavBar from './components/NavBar'
 import Footer from './components/Footer'
 import Hobbies from './components/Hobbies'
 import Threads from './components/Threads'
+import Portfolio from './components/Portfolio'
 import "./index.css"
 
 import { useState } from 'react'
@@ -19,17 +20,18 @@ function App() {
     <>
       <BrowserRouter>
       <ScrollToTop />
-        <NavBar setNavHover={setNavHover}/>
-        <div className={`page !mb-25 !p-5 flex flex-col min-h-screen flex-1 ${isNavHover ? "!ml-75" : "!ml-40"} transition-all duration-300 ease-in-out`}>
-          <div className="flex-grow w-full">
+        <div className={`page flex flex-col pb-25 min-h-screen flex-1 lg:${isNavHover ? "!ml-75" : "!ml-40"} transition-all duration-300 ease-in-out`}>
+          <NavBar setNavHover={setNavHover}/>
+          <div className="flex-grow w-full px-5 left-0 mx-auto pt-17 lg:flex-col lg:pt-5">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/aboutme" element={<AboutMe />} />
               <Route path="/hobbies" element={<Hobbies />} />
               <Route path="/threads" element={<Threads />} />
             </Routes>
           </div>
-          <Footer isNavHover={isNavHover} />
+          <Footer/>
         </div>
       </BrowserRouter>
     </>
