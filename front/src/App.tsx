@@ -20,9 +20,9 @@ function App() {
     <>
       <BrowserRouter>
       <ScrollToTop />
-        <NavBar setNavHover={setNavHover}/>
-        <div className={`page !pb-25 !pt-5 !px-5 flex flex-col min-h-screen flex-1 ${isNavHover ? "!ml-75" : "!ml-40"} transition-all duration-300 ease-in-out`}>
-          <div className="flex-grow w-full">
+        <div className={`page flex flex-col pb-25 min-h-screen flex-1 lg:${isNavHover ? "!ml-75" : "!ml-40"} transition-all duration-300 ease-in-out`}>
+          <NavBar setNavHover={setNavHover}/>
+          <div className="flex-grow w-full px-5 left-0 mx-auto pt-17 lg:flex-col lg:pt-5">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/portfolio" element={<Portfolio />} />
@@ -31,7 +31,7 @@ function App() {
               <Route path="/threads" element={<Threads />} />
             </Routes>
           </div>
-          <Footer isNavHover={isNavHover} />
+          <Footer/>
         </div>
       </BrowserRouter>
     </>

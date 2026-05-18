@@ -19,10 +19,15 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
     const [isHover, setIsHover] = useState(false);
     const [language, setLanguage] = useState<Language>("en");
     const location = useLocation();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const isActive = (path: string) => {
         if (path === "/") return location.pathname === "/";
         return location.pathname.startsWith(path);
+    };
+
+    const toggleMobileMenu = () => {
+        setIsMobileMenuOpen(!isMobileMenuOpen);
     };
 
     const liClass = (path: string) =>
@@ -31,7 +36,8 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
     const spanClass = `whitespace-nowrap overflow-hidden transition-all duration-150 ease-in ${isHover ? "opacity-100 max-w-40 ml-3" : "opacity-0 max-w-0"}`;
 
     return(
-        <div className={"sidebar flex flex-col bg-[#b8b8b8] py-5 min-h-screen fixed transition-all duration-150 ease-in w-16 hover:w-48"} onMouseEnter={() => {setNavHover(true); setIsHover(true);}} onMouseLeave={() => {setNavHover(false); setIsHover(false);}}>
+        <>
+        <div className={"sidebar hidden lg:flex flex-col bg-[#b8b8b8] py-5 min-h-screen fixed transition-all duration-150 ease-in w-16 hover:w-48 z-120 left-0 top-0"} onMouseEnter={() => {setNavHover(true); setIsHover(true);}} onMouseLeave={() => {setNavHover(false); setIsHover(false);}}>
                 <div className="logo flex cinzel-decorative-regular text-center text-xl font-thin !mt-5 px-2 justify-center items-center">
                     <span className={"title w-10/12 text-white weight-bold text-center"}><Link to="/"><img src={myLogo} alt="Logo" /></Link></span>
                 </div>
@@ -163,6 +169,31 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
                 </div>
         </div>
 
+        <div className="mobileMenu top-0 left-0 right-0 fixed bg-[#b8b8b8] flex flex-row gap-2 justify-between h-15 transition-all duration-150 ease-in lg:hidden">
+            <div className="spacer w-6" />
+            <div className="logo w-30 h-20 pt-2 flex-shrink-0">
+                <img src={myLogo} alt="Logo" />
+            </div>
+            <div className="hamburgerIcon pt-2 pr-5" onClick={toggleMobileMenu}>
+                {isMobileMenuOpen ? (
+                    <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                ) : (
+                    <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                )}
+            </div>
+            <ul className={`hamburgerMenu fixed top-15 left-0 z-50 w-full flex flex-col items-center justify-center gap-4 overflow-hidden transition-all duration-300 ease-in-out bg-[#b8b8b8] text-gray-800 ${isMobileMenuOpen ? "max-h-96 py-4" : "max-h-0 py-0"}`}>
+                <li><Link to="/" className={liClass("/")}>Home</Link></li>
+                <li><Link to="/portfolio" className={liClass("/portfolio")}>Portfolio</Link></li>
+                <li><Link to="/aboutme" className={liClass("/aboutme")}>About Me</Link></li>
+                <li><Link to="/hobbies" className={liClass("/hobbies")}>Hobbies</Link></li>
+                <li><Link to="/threads" className={liClass("/threads")}>Threads</Link></li>
+            </ul>
+        </div>
+        </>
     )
 }
 export default NavBar

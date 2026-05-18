@@ -2,11 +2,10 @@ import github from "../assets/github.svg"
 import instagram from "../assets/instagram.svg"
 import linkedin from "../assets/linkedin.svg"
 
-function Footer({isNavHover}: {isNavHover: boolean}){
-    console.log("FooterIsNavHover: ", isNavHover)
+function Footer(){
     return (
-        <footer className={`footer bg-[#242424] h-25 flex flex-row text-white justify-between fixed bottom-0 items-center p-5 right-0 transition-all duration-150 ease-in ${isNavHover ? "left-48" : "left-16"}`}>
-            <p className="copyrightText text-2xl !ml-20">© Copyright by Daburu 2025 All rights reserved.</p>
+        <footer className={`footer left-0 text-sm bg-[#242424] text-white h-25 flex flex-row md:justify-end fixed bottom-0 items-center p-5 right-0 transition-all duration-150 ease-in z-0`}>
+            <p className="copyrightText whitespace-nowrap text-xl lg:text-xl xl:text-2xl mr-40">© Copyright by Daburu 2025 All rights reserved.</p>
             <div className="sns flex flex-row gap-4 !mr-20">
                     <a className="w-15 h-15 flex items-center justify-center rounded-[50%] bg-black border border-white" href="https://github.com/Dablestar">
                         <img className="w-10 h-10" src={github} alt="Social Icon 1" />
