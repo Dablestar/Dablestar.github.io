@@ -100,13 +100,22 @@ function Threads(){
                     </tr>
                 </thead>
                 <tbody>
-                    {comments.map((comment, index) => (
-                        <tr key={index} className="hover:bg-gray-100">
-                            <td className="border-b p-2 text-xl">{comment.name}</td>
-                            <td className="border-b p-2 text-xl">{comment.date}</td>
-                            <td className="border-b p-2 text-xl">{comment.comment}</td>
+
+                    {comments.length > 0 ? (
+                        comments.map((comment, index) => (
+                            <tr key={index} className="hover:bg-gray-100">
+                                <td className="border-b p-2 text-xl">{comment.name}</td>
+                                <td className="border-b p-2 text-xl">{comment.date}</td>
+                                <td className="border-b p-2 text-xl">{comment.comment}</td>
+                            </tr>
+                        ))
+                    ) : (
+                        <tr>
+                            <td colSpan={3} className="border-b p-2 text-xl text-center">
+                                No comments yet. Be the first to comment!
+                            </td>
                         </tr>
-                    ))}
+                    )}
                 </tbody>
             </table>
         </div>

@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom"
 import "../index.css"
 import krFlag from "../assets/navBar/kr.png"
 import enFlag from "../assets/navBar/en.png"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import myLogo from "../assets/navBar/myLogo.png"
 
 type Language = "en" | "kr";
