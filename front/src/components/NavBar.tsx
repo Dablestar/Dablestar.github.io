@@ -33,6 +33,8 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
     const liClass = (path: string) =>
         `h-15 transition-all duration-150 ease-in hover:bg-[#242424] hover:text-white ${isActive(path) ? "bg-[#242424] text-white" : "text-[#242424]"}`;
 
+    const liMobileClass = (path: string) =>
+        `w-full text-center py-3 transition-all duration-150 ease-in hover:bg-[#242424] hover:text-white ${isActive(path) ? "bg-[#242424] text-white" : "text-[#242424]"}`;
     const spanClass = `whitespace-nowrap overflow-hidden transition-all duration-150 ease-in ${isHover ? "opacity-100 max-w-40 ml-3" : "opacity-0 max-w-0"}`;
 
     return(
@@ -185,12 +187,16 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
                     </svg>
                 )}
             </div>
-            <ul className={`hamburgerMenu fixed top-15 left-0 z-50 w-full flex flex-col items-center justify-center gap-4 overflow-hidden transition-all duration-300 ease-in-out bg-[#b8b8b8] text-gray-800 ${isMobileMenuOpen ? "max-h-96 py-4" : "max-h-0 py-0"}`}>
-                <li><Link to="/" className={liClass("/")} onClick={() => setIsMobileMenuOpen(false)}>Home</Link></li>
-                <li><Link to="/portfolio" className={liClass("/portfolio")} onClick={() => setIsMobileMenuOpen(false)}>Portfolio</Link></li>
-                <li><Link to="/aboutme" className={liClass("/aboutme")} onClick={() => setIsMobileMenuOpen(false)}>About Me</Link></li>
-                <li><Link to="/hobbies" className={liClass("/hobbies")} onClick={() => setIsMobileMenuOpen(false)}>Hobbies</Link></li>
-                <li><Link to="/threads" className={liClass("/threads")} onClick={() => setIsMobileMenuOpen(false)}>Threads</Link></li>
+            <ul className={`hamburgerMenu fixed top-15 left-0 z-50 w-full flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ease-in-out bg-[#b8b8b8] text-gray-800 ${isMobileMenuOpen ? "max-h-96 py-4" : "max-h-0 py-0"}`}>
+                <li className={liMobileClass("/")}><Link to="/">Home</Link></li>
+                <li className={liMobileClass("/portfolio")}><Link to="/portfolio">Portfolio</Link></li>
+                <li className={liMobileClass("/aboutme")}><Link to="/aboutme">About Me</Link></li>
+                <li className={liMobileClass("/hobbies")}><Link to="/hobbies">Hobbies</Link></li>
+                <li className={liMobileClass("/threads")}><Link to="/threads">Threads</Link></li>
+                <li className="Language w-full flex flex-row items-center justify-center">
+                    <span className={`w-12 h-7 rounded ${language === "en" ? "bg-[#9a9a9a]" : ""} hover:bg-[#9a9a9a] transition-all flex items-center justify-center`} onClick={() => { changeLang("en"); setLanguage("en"); }}><img className="w-9 h-5" src={enFlag} alt="English" /></span>
+                    <span className={`w-12 h-7 rounded ${language === "kr" ? "bg-[#9a9a9a]" : ""} hover:bg-[#9a9a9a] transition-all flex items-center justify-center`} onClick={() => { changeLang("kr"); setLanguage("kr"); }}><img className="w-10 h-5" src={krFlag} alt="Korean" /></span>
+                </li>
             </ul>
         </div>
         </>
