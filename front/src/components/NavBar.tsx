@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom"
 import "../index.css"
 import krFlag from "../assets/navBar/kr.png"
 import enFlag from "../assets/navBar/en.png"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import myLogo from "../assets/navBar/myLogo.png"
 
 type Language = "en" | "kr";
@@ -186,11 +186,11 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
                 )}
             </div>
             <ul className={`hamburgerMenu fixed top-15 left-0 z-50 w-full flex flex-col items-center justify-center gap-4 overflow-hidden transition-all duration-300 ease-in-out bg-[#b8b8b8] text-gray-800 ${isMobileMenuOpen ? "max-h-96 py-4" : "max-h-0 py-0"}`}>
-                <li><Link to="/" className={liClass("/")}>Home</Link></li>
-                <li><Link to="/portfolio" className={liClass("/portfolio")}>Portfolio</Link></li>
-                <li><Link to="/aboutme" className={liClass("/aboutme")}>About Me</Link></li>
-                <li><Link to="/hobbies" className={liClass("/hobbies")}>Hobbies</Link></li>
-                <li><Link to="/threads" className={liClass("/threads")}>Threads</Link></li>
+                <li><Link to="/" className={liClass("/")} onClick={() => setIsMobileMenuOpen(false)}>Home</Link></li>
+                <li><Link to="/portfolio" className={liClass("/portfolio")} onClick={() => setIsMobileMenuOpen(false)}>Portfolio</Link></li>
+                <li><Link to="/aboutme" className={liClass("/aboutme")} onClick={() => setIsMobileMenuOpen(false)}>About Me</Link></li>
+                <li><Link to="/hobbies" className={liClass("/hobbies")} onClick={() => setIsMobileMenuOpen(false)}>Hobbies</Link></li>
+                <li><Link to="/threads" className={liClass("/threads")} onClick={() => setIsMobileMenuOpen(false)}>Threads</Link></li>
             </ul>
         </div>
         </>
