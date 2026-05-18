@@ -88,7 +88,7 @@ function AboutMe(){
                     <ul className="schoolActivities list-none !ml-8">
                         <li className='font-thin text-xs lg:text-xl mt-2'>Fundamentals of Programming and Web Development</li>
                         <li className='font-thin text-xs lg:text-xl mt-2'>Variety of Professional Certificates</li>
-                        <li className='font-thin text-xs lg:text-xl  mt-2'   >HTML / CSS / Java / JSP / Unity / OracleDB</li>
+                        <li className='font-thin text-xs lg:text-xl  mt-2'>HTML / CSS / Java / JSP / Unity / OracleDB</li>
                     </ul>
                 </div>
             </div>
