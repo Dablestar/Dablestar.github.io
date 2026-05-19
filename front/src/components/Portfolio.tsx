@@ -20,25 +20,25 @@ import project4Img from "../assets/projects/project4.png"
 
 
 const images: { [key: string]: JSX.Element } = {
-    project1: <img src={project1Img} alt="Project 1" className="w-45 h-40 border object-fit"/>,
-    project2: <img src={project2Img} alt="Project 2" className="w-45 h-40 border object-fit"/>,
-    project3: <img src={project3Img} alt="Project 3" className="w-45 h-40 border object-fit"/>,
-    project4: <img src={project4Img} alt="Project 4" className="w-45 h-40 border object-fit "/>,
+    project1: <img src={project1Img} alt="Project 1" className="w-80 h-60 lg:w-45 lg:h-40 border object-fit"/>,
+    project2: <img src={project2Img} alt="Project 2" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit"/>,
+    project3: <img src={project3Img} alt="Project 3" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit"/>,
+    project4: <img src={project4Img} alt="Project 4" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit "/>,
 }
 const logos: { [key: string]: JSX.Element } = {
-    react: <img src={reactLogo} alt="React" className="w-11 h-10" />,
-    nodejs: <img src={nodeLogo} alt="Node.js" className="w-10 h-10" />,
-    mongodb: <img src={mongoLogo} alt="MongoDB" className="w-10 h-10" />,
-    android: <img src={androidLogo} alt="Android" className="w-10 h-10" />,
-    figma: <img src={figmaLogo} alt="Figma" className="w-10 h-10" />,
-    java: <img src={javaLogo} alt="Java" className="w-10 h-10" />,
-    gcp: <img src={gcpLogo} alt="GCP" className="w-10 h-10" />,
-    typescript: <img src={tsLogo} alt="TypeScript" className="w-10 h-10" />,
-    javascript: <img src={jsLogo} alt="JavaScript" className="w-10 h-10" />,
-    blazor: <img src={blazorLogo} alt="Blazor" className="w-10 h-10" />,
-    azure: <img src={azureLogo} alt="Azure" className="w-10 h-10" />,
-    chrome: <img src={chromeLogo} alt="Chrome" className="w-10 h-10" />,
-    firebase: <img src={firebaseLogo} alt="Firebase" className="w-10 h-10" />
+    react: <img src={reactLogo} alt="React" className="w-5 h-5 lg:w-11 lg:h-10" />,
+    nodejs: <img src={nodeLogo} alt="Node.js" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    mongodb: <img src={mongoLogo} alt="MongoDB" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    android: <img src={androidLogo} alt="Android" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    figma: <img src={figmaLogo} alt="Figma" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    java: <img src={javaLogo} alt="Java" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    gcp: <img src={gcpLogo} alt="GCP" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    typescript: <img src={tsLogo} alt="TypeScript" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    javascript: <img src={jsLogo} alt="JavaScript" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    blazor: <img src={blazorLogo} alt="Blazor" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    azure: <img src={azureLogo} alt="Azure" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    chrome: <img src={chromeLogo} alt="Chrome" className="w-5 h-5 lg:w-10 lg:h-10" />,
+    firebase: <img src={firebaseLogo} alt="Firebase" className="w-5 h-5 lg:w-10 lg:h-10" />
 }
 
 
@@ -50,7 +50,7 @@ function Portfolio() {
             
             <span className="title text-2xl font-regular">Development Projects</span>
             <div className="dev grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-5 mb-10">
-                <div className="project-card border p-4 rounded-lg shadow-md flex flex-row gap-4">
+                <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project1}
                     <div>
                         <div>
@@ -71,7 +71,7 @@ function Portfolio() {
                     </div>
                     
                 </div>
-                <div className="project-card border p-4 rounded-lg shadow-md flex flex-row gap-4">
+                <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project2}
                     <div>
                         <div>
@@ -91,7 +91,7 @@ function Portfolio() {
                     </div>
                     
                 </div>
-                <div className="project-card border p-4 rounded-lg shadow-md flex flex-row gap-4">
+                <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project3}
                     <div>
                         <div>
@@ -111,7 +111,7 @@ function Portfolio() {
                     </div>
                     
                 </div>
-                <div className="project-card border p-4 rounded-lg shadow-md flex flex-row gap-4">
+                <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project4}
                     <div>
                         <h2 className="text-2xl font-semibold">Self Introduction</h2>
