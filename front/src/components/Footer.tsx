@@ -4,7 +4,7 @@ import linkedin from "../assets/linkedin.svg"
 
 function Footer(){
     return (
-        <footer className={`footer left-0 text-sm bg-[#242424] text-white h-25 flex flex-row lg:justify-between fixed bottom-0 items-center p-5 right-0 transition-all duration-150 ease-in z-0`}>
+        <footer className={`footer left-0 text-sm bg-[#242424] text-white h-20 lg:h-25 flex flex-row lg:justify-between fixed bottom-0 items-center p-5 right-0 transition-all duration-150 ease-in z-0`}>
             <div className="spacer w-8"></div>
             <p className="copyrightText whitespace-nowrap text-md pr-5 lg:text-xl xl:text-2xl lg:ml-60">© Copyright by Daburu 2025 <br className="lg:hidden"/> All rights reserved.</p>
             <div className="sns flex flex-row gap-4 lg:mr-20">
