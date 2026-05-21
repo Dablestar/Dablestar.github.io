@@ -171,7 +171,7 @@ function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
                 </div>
         </div>
 
-        <div className="mobileMenu top-0 left-0 right-0 fixed bg-[#b8b8b8] flex flex-row gap-2 justify-between h-15 transition-all duration-150 ease-in lg:hidden">
+        <div className="mobileMenu top-0 left-0 right-0 fixed z-50 bg-[#b8b8b8] flex flex-row gap-2 justify-between h-15 transition-all duration-150 ease-in lg:hidden">
             <div className="spacer w-6" />
             <div className="logo w-30 h-20 pt-2 flex-shrink-0">
                 <img src={myLogo} alt="Logo" />
