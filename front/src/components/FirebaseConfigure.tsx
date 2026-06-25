@@ -29,21 +29,37 @@ export async function getIpAddress(): Promise<string> {
 
 export async function getCommentList(): Promise<UserComment[]> {
     console.log("Fetching comments from Firestore...");
-    const querySnapshot = getDocs(collection(db, "threadList")).then((snapshot) => {
+    try {
+        const snapshot = await getDocs(collection(db, "threadList"));
         console.log("Fetched comments, number of documents:", snapshot.size);
+
+        if (snapshot.empty) {
+            console.log("'threadList' has no documents yet; creating an initial placeholder document.");
+            const placeholder: InternalComment = {
+                index: "",
+                name: "",
+                date: new Date().toISOString().slice(0, 10),
+                comment: "",
+                password: "",
+                ipAddress: ""
+            };
+            await addDoc(collection(db, "threadList"), placeholder);
+            return [];
+        }
+
         return snapshot.docs.map((doc) => {
             const data = doc.data();
             return {
+                index: data.index,
                 name: data.name,
                 date: data.date,
                 comment: data.comment
             };
         });
-    }).catch((error) => {
+    } catch (error) {
         console.error("Error fetching comments:", error);
         throw error;
-    });
-    return querySnapshot;
+    }
 }
 
 export async function uploadComment(comment: InternalComment) {
@@ -74,4 +90,20 @@ export async function deleteComment(comment: InternalComment) {
         console.log("Deleted comment with ID:", docSnap.id);
     }
 }
+
+export async function checkPassword(comment: UserComment, password: string): Promise<boolean> {
+    console.log("Checking password for comment:", comment);
+    const q = query(
+        collection(db, "threadList"),
+        where("index", "==", comment.index)
+    );
+    const querySnapshot = await getDocs(q);
+    if (querySnapshot.empty) {
+        console.log("No comment found with index:", comment.index);
+        return false;
+    }else{
+        return querySnapshot.docs[0].data().password === password;
+    }
+}
+
  

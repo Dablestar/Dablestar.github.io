@@ -1,4 +1,4 @@
-import { getCommentList, uploadComment, getIpAddress } from "./FirebaseConfigure"
+import { getCommentList, uploadComment, getIpAddress, checkPassword, deleteComment } from "./FirebaseConfigure"
 import { useEffect, useState } from "react"
 import type { UserComment } from "./structure/UserComment"
 import type { InternalComment } from "./structure/InternalComment"
@@ -38,6 +38,14 @@ function Threads(){
     const [comment, setComment] = useState("");
     const [password, setPassword] = useState("");
 
+    const createRandomIndex = () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}${month}${day}${Math.random().toString(36).substring(2, 8)}`;
+    }
+
     const handleSubmit = async () => {
         if (!name.trim() || !comment.trim()) {
             showNotification("error", "Name and comment are required.");
@@ -47,9 +55,10 @@ function Threads(){
         try {
             const ip = await getIpAddress();
             const date = new Date().toISOString().slice(0, 10);
-            await uploadComment({ name, date, comment, password, ipAddress: ip } as InternalComment);
+            const index = createRandomIndex();
+            await uploadComment({ index, name, date, comment, password, ipAddress: ip } as InternalComment);
             // Optimistic update — no need to refetch the whole list
-            setComments(prev => [...prev, { name, date, comment }]);
+            setComments(prev => [...prev, { index, name, date, comment }]);
             setName("");
             setComment("");
             setPassword("");
@@ -97,21 +106,46 @@ function Threads(){
                         <th className="border-b p-2 text-2xl font-light">Name</th>
                         <th className="border-b p-2 text-2xl font-light">Date</th>
                         <th className="border-b p-2 text-2xl font-light">Comment</th>
+                        <th className="border-b p-2 text-2xl font-light">Delete</th>
                     </tr>
                 </thead>
                 <tbody>
 
                     {comments.length > 0 ? (
                         comments.map((comment, index) => (
-                            <tr key={index} className="hover:bg-gray-100">
+                            (comment.name !== "" && comment.date !== "" && comment.comment !== "") && (
+                                <tr key={index} className="hover:bg-gray-100 text-center">
                                 <td className="border-b p-2 text-xl">{comment.name}</td>
                                 <td className="border-b p-2 text-xl">{comment.date}</td>
                                 <td className="border-b p-2 text-xl">{comment.comment}</td>
+                                <td className="border-b p-2 text-xl">
+                                    <button
+                                        className="p-1 text-white bg-red-600 rounded hover:bg-red-700"
+                                        onClick={async () => {
+                                            const password = prompt("Enter the password to delete this comment:");
+                                            if(password === null) {
+                                                return;
+                                            }
+                                            if (await checkPassword(comment, password)) {
+                                                // Implement delete logic here
+                                                deleteComment(comment as InternalComment);
+                                                setComments(prev => prev.filter(c => c.index !== comment.index));
+                                                showNotification("success", "Comment deleted successfully!");
+                                            }
+                                            else {
+                                                showNotification("error", "Incorrect password. Comment not deleted.");
+                                            }
+                                        }}
+                                    >
+                                        X
+                                    </button>
+                                </td>
                             </tr>
+                            ) 
                         ))
                     ) : (
                         <tr>
-                            <td colSpan={3} className="border-b p-2 text-xl text-center">
+                            <td colSpan={4} className="border-b p-2 text-xl text-center">
                                 No comments yet. Be the first to comment!
                             </td>
                         </tr>

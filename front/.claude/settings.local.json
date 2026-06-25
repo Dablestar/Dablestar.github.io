@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(grep -v '^$')",
+      "Bash(awk -F'=' '{print $1, length\\($2\\)}' .env)",
+      "Bash(perl -i -pe 's/,\\\\r?\\\\n$/\\\\n/' .env)",
+      "Bash(npx firebase *)"
+    ]
+  }
+}
