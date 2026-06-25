@@ -28,10 +28,10 @@ export async function getIpAddress(): Promise<string> {
 }
 
 export async function getCommentList(): Promise<UserComment[]> {
-    const querySnapshot = await getDocs(collection(db, "threadList"));
-    if(querySnapshot){
-        console.log("Fetched comments, number of documents:", querySnapshot.size);
-        return querySnapshot.docs.map((doc) => {
+    console.log("Fetching comments from Firestore...");
+    const querySnapshot = getDocs(collection(db, "threadList")).then((snapshot) => {
+        console.log("Fetched comments, number of documents:", snapshot.size);
+        return snapshot.docs.map((doc) => {
             const data = doc.data();
             return {
                 name: data.name,
@@ -39,9 +39,11 @@ export async function getCommentList(): Promise<UserComment[]> {
                 comment: data.comment
             };
         });
-    }else{
-        return [];
-    }
+    }).catch((error) => {
+        console.error("Error fetching comments:", error);
+        throw error;
+    });
+    return querySnapshot;
 }
 
 export async function uploadComment(comment: InternalComment) {
@@ -51,6 +53,9 @@ export async function uploadComment(comment: InternalComment) {
         if (!docRef.id) {
             throw new Error("No document ID returned");
         }
+    }).catch((error) => {
+        console.error("Error uploading comment:", error);
+        throw error;
     });
     return result;
 }
