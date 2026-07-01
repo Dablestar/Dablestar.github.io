@@ -6,7 +6,6 @@ import uwaterlooLogo from '../assets/uwaterloo.webp'
 import androidLogo from '../assets/android.png'
 import reactLogo from '../assets/react.png'
 import nodeLogo from '../assets/node.png'
-import javaLogo from '../assets/java.png'
 import figmaLogo from '../assets/figma.png'
 import gcpLogo from '../assets/gcp.png'
 import tsLogo from '../assets/ts.png'
@@ -123,7 +122,7 @@ function AboutMe(){
                         <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_gcp_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
-                        <img className="lg:w-20 lg:h-20 w-10 h-15 skillIcon" src={figmaLogo} alt="figmaLogo" />
+                        <img className="lg:w-15 lg:h-20 w-10 h-15 skillIcon" src={figmaLogo} alt="figmaLogo" />
                         <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_figma')}</p>
                         <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_figma_desc')}</p>
                     </div>
