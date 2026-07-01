@@ -2,6 +2,7 @@ import { getCommentList, uploadComment, getIpAddress, checkPassword, deleteComme
 import { useEffect, useState } from "react"
 import type { UserComment } from "./structure/UserComment"
 import type { InternalComment } from "./structure/InternalComment"
+import { useTranslation } from "react-i18next"
 
 type Notification = { type: "success" | "error"; message: string };
 
@@ -17,6 +18,7 @@ function LoadingModal() {
 }
 
 function Threads(){
+    const { t } = useTranslation();
     const [comments, setComments] = useState<UserComment[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [notification, setNotification] = useState<Notification | null>(null);
@@ -80,33 +82,35 @@ function Threads(){
                 </div>
             )}
 
-            <span>
-                <span className="threadsText text-4xl">r/Daburu</span>
-                <span className="threadsTitle text-2xl font-thin !ml-4">Feel free to leave a comment to developer</span>
-            </span>
+            <header className="w-full max-w-6xl pt-6 pb-2 lg:pt-5 text-center lg:text-left">
+                <h1 className="mt-2 text-5xl md:text-6xl font-black tracking-tight text-gray-900">{t("threads_title")}</h1>
+                <p className="mt-3 mx-auto lg:mx-0 text-base md:text-lg font-light text-gray-600 max-w-prose">
+                    {t("threads_desc")}
+                </p>
+            </header>
 
             <div className="commentForm w-9/10 mt-5 ml-10">
                 <form action="" className="mt-5 grid gap-2">
                     <div className="grid grid-cols-4 gap-2">
-                        <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-1" />
-                        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-3" />
-                        <input type="text" placeholder="Comment" value={comment} onChange={(e) => setComment(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-4" />
+                        <input type="text" placeholder={t("threads_name_placeholder")} value={name} onChange={(e) => setName(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-1" />
+                        <input type="password" placeholder={t("threads_passwords_placeholder")} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-3" />
+                        <input type="text" placeholder={t("threads_comment_placeholder")} value={comment} onChange={(e) => setComment(e.target.value)} className="w-full p-2 border-b text-2xl focus:outline-hidden col-span-4" />
                     </div>
                     <div className="flex justify-between items-center">
-                        <span className="text-l font-bold col-span-3 text-right">※By pressing Submit, you are agreeing to provide your IP address to the site owner</span>
-                        <button className="p-2 text-xl border rounded col-span-1" type="button" onClick={handleSubmit} disabled={isLoading}>Submit</button>
+                        <span className="text-l font-bold col-span-3 text-right">{t("threads_announcement")}</span>
+                        <button className="p-2 text-xl border rounded col-span-1" type="button" onClick={handleSubmit} disabled={isLoading}>{t("threads_comment_submit")}</button>
                     </div>
                 </form>
             </div>
 
-            <div className="commentsTitle text-4xl mt-10">Comments</div>
+            <div className="commentsTitle text-4xl mt-10">{t("threads_comments_title")}</div>
             <table className="w-9/10 mt-5 ml-10 border-collapse border border-gray-300">
                 <thead>
                     <tr>
-                        <th className="border-b p-2 text-2xl font-light">Name</th>
-                        <th className="border-b p-2 text-2xl font-light">Date</th>
-                        <th className="border-b p-2 text-2xl font-light">Comment</th>
-                        <th className="border-b p-2 text-2xl font-light">Delete</th>
+                        <th className="border-b p-2 text-2xl font-light">{t("threads_comments_header_name")}</th>
+                        <th className="border-b p-2 text-2xl font-light">{t("threads_comments_header_date")}</th>
+                        <th className="border-b p-2 text-2xl font-light">{t("threads_comments_header_comment")}</th>
+                        <th className="border-b p-2 text-2xl font-light">{t("threads_comments_delete")}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -122,7 +126,7 @@ function Threads(){
                                     <button
                                         className="p-1 text-white bg-red-600 rounded hover:bg-red-700"
                                         onClick={async () => {
-                                            const password = prompt("Enter the password to delete this comment:");
+                                            const password = prompt(t("threads_comments_delete_popup") || "");
                                             if(password === null) {
                                                 return;
                                             }
@@ -130,10 +134,10 @@ function Threads(){
                                                 // Implement delete logic here
                                                 deleteComment(comment as InternalComment);
                                                 setComments(prev => prev.filter(c => c.index !== comment.index));
-                                                showNotification("success", "Comment deleted successfully!");
+                                                showNotification("success", t("threads_comments_delete_success"));
                                             }
                                             else {
-                                                showNotification("error", "Incorrect password. Comment not deleted.");
+                                                showNotification("error", t("threads_comments_delete_error"));
                                             }
                                         }}
                                     >
@@ -146,7 +150,7 @@ function Threads(){
                     ) : (
                         <tr>
                             <td colSpan={4} className="border-b p-2 text-xl text-center">
-                                No comments yet. Be the first to comment!
+                                {t("threads_comments_empty")}
                             </td>
                         </tr>
                     )}

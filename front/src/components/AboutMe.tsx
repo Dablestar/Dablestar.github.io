@@ -25,10 +25,12 @@ function AboutMe(){
 
     return(
          <div className="aboutMe w-full !mb-20">
-            <span className="aboutMeText text-2xl lg:text-4xl">{t('aboutme_title')}</span>
-            <div className="!mt-5">
-                <p className="title text-xl lg:text-2xl">{t('aboutme_personal_info_title')}</p>
-            </div>
+            <header className="w-full max-w-6xl pt-6 pb-2 lg:pt-5 text-center lg:text-left">
+                <h1 className="mt-2 text-5xl md:text-6xl font-black tracking-tight text-gray-900">{t("aboutme_title")}</h1>
+                <p className="mt-3 mx-auto lg:mx-0 text-base md:text-lg font-light text-gray-600 max-w-prose">
+                    {t("aboutme_desc")}
+                </p>
+            </header>
             <div className="personalInfo flex flex-row lg:gap-8 mt-4 items-center">
                 <ul className='list-none ml-10 text-md lg:text-2xl lg:ml-20 font-thin'>
                     <li className='!mt-5'>{t('aboutme_personal_info_name')} <i>{t('aboutme_personal_info_name_italic')}</i></li>

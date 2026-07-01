@@ -5,17 +5,18 @@ function Home(){
 
    return(
       <div className="w-full">
-         <div className="welcomeText w-full text-4xl align-center font-regular">
-            <span>{t("welcome")}</span>
-         </div>
-         <p className="description text-md font-thin !mt-5 lg:hidden ">
-            {t("home_instruction_mobile")}
-         </p>
-         <p className="description text-md font-thin !mt-5 hidden lg:block lg:text-xl">
-            {t("home_instruction")}
-         </p>
-         <p className="techStackDescription text-md font-thin">{t("made_with")}: React Typescript, Tailwind CSS, Express.js</p>
-
+         <header className="w-full max-w-6xl pt-6 pb-2 lg:pt-5 text-center lg:text-left">
+                <div className="welcomeText mt-2 text-5xl md:text-6xl font-black tracking-tight text-gray-900">
+                     <span>{t("welcome")}</span>
+                  </div>
+                  <p className="description mt-3 mx-auto lg:mx-0 text-base md:text-lg font-light text-gray-600 max-w-prose lg:hidden">
+                     {t("home_instruction_mobile")}
+                  </p>
+                  <p className="description mt-3 mx-auto lg:mx-0 text-base md:text-lg font-light text-gray-600 max-w-prose hidden lg:block">
+                     {t("home_instruction")}
+                  </p>
+                  <p className="techStackDescription text-md font-thin">{t("made_with")}: React Typescript, Tailwind CSS, Express.js</p>
+            </header>
          
          <hr className="!mt-5"/>
          <h2 className="text-2xl font-semibold mt-5">{t("home_table_version_history")}</h2> 

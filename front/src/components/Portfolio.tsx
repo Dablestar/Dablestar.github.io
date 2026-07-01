@@ -21,10 +21,10 @@ import project4Img from "../assets/projects/project4.png"
 import { useTranslation } from "react-i18next"
 
 const images: { [key: string]: JSX.Element } = {
-    project1: <img src={project1Img} alt="Project 1" className="w-80 h-60 lg:w-45 lg:h-40 border object-fit"/>,
-    project2: <img src={project2Img} alt="Project 2" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit"/>,
-    project3: <img src={project3Img} alt="Project 3" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit"/>,
-    project4: <img src={project4Img} alt="Project 4" className="w-80 h-45 lg:w-45 lg:h-40 border object-fit "/>,
+    project1: <img src={project1Img} alt="Project 1" className="w-80 h-60 lg:w-45 lg:h-40 border rounded object-fit"/>,
+    project2: <img src={project2Img} alt="Project 2" className="w-80 h-60 lg:w-45 lg:h-40 border rounded object-fit"/>,
+    project3: <img src={project3Img} alt="Project 3" className="w-80 h-60 lg:w-45 lg:h-40 border rounded object-fit"/>,
+    project4: <img src={project4Img} alt="Project 4" className="w-80 h-60 lg:w-45 lg:h-40 border rounded object-fit "/>,
 }
 const logos: { [key: string]: JSX.Element } = {
     react: <img src={reactLogo} alt="React" className="w-5 h-5 lg:w-11 lg:h-10" />,
@@ -47,8 +47,12 @@ function Portfolio() {
     const { t } = useTranslation();
     return (
         <div className="portfolio">
-            <h1 className="text-4xl text-center font-regular">{t("projects_title")}</h1>
-            <p className="text-xl font-thin mt-5 text-center">{t("projects_desc")}</p>
+            <header className="w-full max-w-6xl pt-6 pb-2 lg:pt-5 text-center lg:text-left">
+                <h1 className="mt-2 text-5xl md:text-6xl font-black tracking-tight text-gray-900">{t("projects_title")}</h1>
+                <p className="mt-3 mx-auto lg:mx-0 text-base md:text-lg font-light text-gray-600 max-w-prose">
+                    {t("projects_desc")}
+                </p>
+            </header>
 
             <span className="title text-2xl font-regular">{t("projects_subtitle")}</span>
             <div className="dev grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-5 mb-10">
