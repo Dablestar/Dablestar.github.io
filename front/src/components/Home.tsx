@@ -58,6 +58,11 @@ function Home(){
                      <td className="font-thin">Applied Responsive Design to Navigation Menu and Home</td>
                      <td className="font-thin">2026-05-18</td>
                   </tr>
+                  <tr className="h-10 border-b border-gray-600">
+                     <td className="font-regular">v1.0.7</td>
+                     <td className="font-thin">Fixed Threads functionality </td>
+                     <td className="font-thin">2026-06-24</td>
+                  </tr>
                </tbody>
             </table>
          </div>

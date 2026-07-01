@@ -10,11 +10,13 @@ import Portfolio from './components/Portfolio'
 import "./index.css"
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import ScrollToTop from './components/ScrollToTop'
 
 
 function App() {
   const [isNavHover, setNavHover] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <>
