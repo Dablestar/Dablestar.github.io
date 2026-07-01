@@ -38,7 +38,7 @@ function AboutMe(){
                     <li className='!mt-5'>{t('aboutme_personal_info_desc')}</li>
                 </ul>
                 <div className="profilePic">
-                    <img className="w-24 h-32 lg:w-54 lg:h-70 ml-5 border" src={profile} alt="Profile Picture"/>
+                    <img className="w-24 h-32 lg:w-54 lg:h-70 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-black/5" src={profile} alt="Profile Picture"/>
                 </div>
             </div> 
 
