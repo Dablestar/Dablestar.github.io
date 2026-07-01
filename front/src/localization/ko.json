@@ -1,14 +1,17 @@
 {
-    "kr":{
+    "translation": {
         "home": "홈",
         "about": "소개",
-        "projects": "프로젝트",
+        "portfolio": "프로젝트",
         "contact": "연락처",
         "language": "언어",
         "english": "영어",
         "korean": "한국어",
+        "hobbies": "취미",
+        "threads": "게시판",
         "welcome": "제 포트폴리오 웹사이트에 오신 것을 환영합니다!",
-        "home_self_intro": "저는 반응형 및 사용자 친화적인 웹 애플리케이션을 구축한 경험이 있는 열정적인 웹 개발자입니다. 제 프로젝트를 탐색하고 언제든지 연락해 주세요!",
+        "home_instruction_mobile": "우측 상단의 버튼을 눌러 메뉴를 이동해보세요.",
+        "home_instruction": "왼쪽 바의 버튼을 눌러 메뉴를 이동해보세요.",
         "about_me": "소개",
         "projects_title": "프로젝트",
         "contact_title": "연락처",
@@ -27,7 +30,7 @@
         "home_table_v1.0.3": "사소한 버그 수정 및 성능 개선",
         "home_table_v1.0.4": "연락처 양식 기능 추가",
         "home_table_v1.0.5": "프로젝트 설명 및 이미지 업데이트",
-        "home_table_v1.0.6": "네비게이션 메뉴 및 홈에 반응형 디자인 적용",
+        "home_table_v1.0.6": "네비게이션 메뉴 및 홈 반응형 디자인 적용",
         "home_table_v1.0.7": "게시판 기능 버그 수정"
 
     }
