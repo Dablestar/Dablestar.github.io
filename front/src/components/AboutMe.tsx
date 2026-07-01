@@ -8,7 +8,9 @@ import reactLogo from '../assets/react.png'
 import nodeLogo from '../assets/node.png'
 import javaLogo from '../assets/java.png'
 import figmaLogo from '../assets/figma.png'
-import unityLogo from '../assets/unity.svg'
+import gcpLogo from '../assets/gcp.png'
+import tsLogo from '../assets/ts.png'
+
 
 import youngoneLogo from '../assets/youngone.svg'
 import puzzleLogo from '../assets/puzzle_logo01.svg'
@@ -17,18 +19,22 @@ import militaryLogo from '../assets/mf.png'
 import profile from '../assets/profile_new.jpg'
 import "../index.css"
 
+import { useTranslation } from 'react-i18next'
+
 function AboutMe(){
+    const { t } = useTranslation()
+
     return(
          <div className="aboutMe w-full !mb-20">
-            <span className="aboutMeText text-2xl lg:text-4xl">About Me</span>
+            <span className="aboutMeText text-2xl lg:text-4xl">{t('aboutme_title')}</span>
             <div className="!mt-5">
-                <p className="title text-xl lg:text-2xl"> Personal Information</p>
+                <p className="title text-xl lg:text-2xl">{t('aboutme_personal_info_title')}</p>
             </div>
             <div className="personalInfo flex flex-row lg:gap-8 mt-4 items-center">
                 <ul className='list-none ml-10 text-md lg:text-2xl lg:ml-20 font-thin'>
-                    <li className='!mt-5'>Name: Jungbyn Choi a.k.a <i>Martin</i></li>
-                    <li className='!mt-5'>Age: 23 / Location: Sydney</li>
-                    <li className='!mt-5'>Digital Labourer</li>
+                    <li className='!mt-5'>{t('aboutme_personal_info_name')} <i>{t('aboutme_personal_info_name_italic')}</i></li>
+                    <li className='!mt-5'>{t('aboutme_personal_info_age')} / {t('aboutme_personal_info_location')}</li>
+                    <li className='!mt-5'>{t('aboutme_personal_info_desc')}</li>
                 </ul>
                 <div className="profilePic">
                     <img className="w-24 h-32 lg:w-54 lg:h-70 ml-5 border" src={profile} alt="Profile Picture"/>
@@ -38,93 +44,93 @@ function AboutMe(){
             <hr className='!mt-5'/>
 
             <div className="educationInfo flex flex-col gap-4 !mt-5 text-xl">
-                <p className="title text-xl lg:text-2xl">Education</p>
+                <p className="title text-xl lg:text-2xl">{t('aboutme_education_title')}</p>
                 <div className="school flex flex-row items-center !ml-4 font-thin">
                     <img src={utsLogo} alt="" className="schoolLogo w-15 h-15 lg:w-30 lg:h-30"/>
                     <ul className="schoolInfo !ml-4 lg:w-80">
-                        <li className='font-medium text-sm lg:text-xl'>University of Technology Sydney</li>
-                        <li className='font-thin text-xs lg:text-lg'>Bachelor of Information Technology</li>
-                        <li className='font-thin text-xs lg:text-lg'>Feb 2024 - Dec 2025</li>
+                        <li className='font-medium text-sm lg:text-xl'>{t('aboutme_uts_title')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_uts_desc')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_uts_date')}</li>
                     </ul>
                     <ul className="schoolActivities list-none !ml-8">
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Advanced software skills with many team projects</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Started interface designs</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>C++ / Blazor / React / Node.js / mongoDB / Azure</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uts_desc1')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uts_desc2')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uts_skills')}</li>
                     </ul>
                 </div>
                 <div className="school flex flex-row items-center !ml-4 font-thin">
                     <img src={uwaterlooLogo} alt="waterloo" className="schoolLogo w-15 h-15 lg:w-30 lg:h-30"/>
                     <ul className="schoolInfo !ml-4 lg:w-80">
-                        <li className='font-medium text-sm lg:text-xl'>University of Waterloo</li>
-                        <li className='font-thin text-xs lg:text-lg'>Global Exchange - Computer Science</li>
-                        <li className='font-thin text-xs lg:text-lg'>Jun 2025 - Apr 2025</li>
+                        <li className='font-medium text-sm lg:text-xl'>{t('aboutme_uw_title')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_uw_desc')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_uw_date')}</li>
                     </ul>
                     <ul className="schoolActivities list-none !ml-8">
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Collaborated with students from various backgrounds</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Winter survival</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Python / Kotlin / Android / Firebase</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uw_desc1')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uw_desc2')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_uw_skills')}</li>
                     </ul>
                 </div>
                 <div className="school flex flex-row items-center !ml-4 font-thin">
                     <img src={utsCollegeLogo} alt="" className="schoolLogo w-15 h-15 lg:w-30 lg:h-30"/>
                     <ul className="schoolInfo !ml-4 lg:w-80">
-                        <li className='font-medium text-sm lg:text-xl'>UTS College</li>
-                        <li className='font-thin text-xs lg:text-lg'>Diploma of Information Technology</li>
-                        <li className='font-thin text-xs lg:text-lg'>Jun 2023 - Dec 2023</li>
+                        <li className='font-medium text-sm lg:text-xl'>{t('aboutme_utsCollege_title')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_utsCollege_desc')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_utsCollege_date')}</li>
                     </ul>
                     <ul className="schoolActivities list-none !ml-8">
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Language skills and advanced software development</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Started to adapted to Australian society</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>JavaFX / mySQL</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_utsCollege_desc1')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_utsCollege_desc2')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_utsCollege_skills')}</li>
                     </ul>
                 </div>
                 <div className="school flex flex-row items-center !ml-4 font-thin">
                     <img src={yydhLogo} alt="" className="schoolLogo w-15 h-15 lg:w-30 lg:h-30"/>
                     <ul className="schoolInfo !ml-4 lg:w-80">
-                        <li className='font-medium text-sm lg:text-xl'>Yang-Young Digital Highschool</li>
-                        <li className='font-thin text-xs lg:text-lg'>Software Development Major</li>
-                        <li className='font-thin text-xs lg:text-lg'>Mar 2018 - Feb 2021</li>
+                        <li className='font-medium text-sm lg:text-xl'>{t('aboutme_yydh_title')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_yydh_desc')}</li>
+                        <li className='font-thin text-xs lg:text-lg'>{t('aboutme_yydh_date')}</li>
                     </ul>
                     <ul className="schoolActivities list-none !ml-8">
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Fundamentals of Programming and Web Development</li>
-                        <li className='font-thin text-xs lg:text-xl mt-2'>Variety of Professional Certificates</li>
-                        <li className='font-thin text-xs lg:text-xl  mt-2'>HTML / CSS / Java / JSP / Unity / OracleDB</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_yydh_desc1')}</li>
+                        <li className='font-thin text-xs lg:text-xl mt-2'>{t('aboutme_yydh_desc2')}</li>
+                        <li className='font-thin text-xs lg:text-xl  mt-2'>{t('aboutme_yydh_skills')}</li>
                     </ul>
                 </div>
             </div>
             <hr className='!mt-5'/>
             <div className="skillTech">
-                <p className="title text-xl lg:text-2xl font-regular !mt-5">Main Skills & Technologies</p>
+                <p className="title text-xl lg:text-2xl font-regular !mt-5">{t('aboutme_skills_title')}</p>
                 <div className="skillGrid grid-cols-2 grid-rows-3 grid !mt-4 text-xl">
                     <div className="skill flex flex-col items-center justify-center !p-4">
                         <img className="lg:w-20 lg:h-20 w-17 h-15 skillIcon" src={reactLogo} alt="reactLogo" />
-                        <p className='lg:text-xl text-md font-regular'>React</p>
-                        <p className='font-thin text-sm text-center lg:text-lg'>Front-end Components Implementation</p>
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_react')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_react_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
                         <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={nodeLogo} alt="nodeLogo" />
-                        <p className='lg:text-xl text-md font-regular'>Node.js</p>
-                        <p className='font-thin text-sm text-center lg:text-lg'>Back-end Server Implementation</p>
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_nodejs')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_nodejs_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
-                        <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={unityLogo} alt="unityLogo" />
-                        <p className='lg:text-xl text-md font-regular'>Unity</p>
-                        <p className='font-thin text-sm text-center lg:text-lg'>2D/3D Game Development</p>
+                        <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={tsLogo} alt="tsLogo" />
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_typescript')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_typescript_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
-                        <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={javaLogo} alt="javaLogo" />
-                        <p className='lg:text-xl text-md font-regular'>Java</p>
-                        <p className='font-thin text-sm text-center lg:text-lg'>Object Oriented Implementation Approach</p>
+                        <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={gcpLogo} alt="gcpLogo" />
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_gcp')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_gcp_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
                         <img className="lg:w-20 lg:h-20 w-10 h-15 skillIcon" src={figmaLogo} alt="figmaLogo" />
-                        <p className='lg:text-xl text-md font-regular'>Figma</p>
-                        <p className='font-thin text-sm text-center lg:text-lg'>Collaborative User Interface Planning and Prototype</p>
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_figma')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_figma_desc')}</p>
                     </div>
                     <div className="skill flex flex-col items-center justify-center !p-4">
                         <img className="lg:w-20 lg:h-20 w-15 h-15 skillIcon" src={androidLogo} alt="androidLogo" />
-                        <p className='lg:text-xl text-md font-regular'>Android</p>
-                        <p className='font-thin text-sm text-center lg:text-lg '>Mobile Application Development w/Kotlin</p>
+                        <p className='lg:text-xl text-md font-regular'>{t('aboutme_skills_android')}</p>
+                        <p className='font-thin text-sm text-center lg:text-lg'>{t('aboutme_skills_android_desc')}</p>
                     </div>
                 </div>
             </div>
@@ -132,7 +138,7 @@ function AboutMe(){
             <hr className='!mt-5' />
             
             <div className="carrerWork">
-                <p className='title text-xl lg:text-2xl font-regular !mt-5'>Carrer and Working Experience</p>
+                <p className='title text-xl lg:text-2xl font-regular !mt-5'>{t('aboutme_career_title')}</p>
                 <div className="workExpList grid grid-cols-1 grid-row-3 !p-5 text-xl">
                     <div className="workExp flex items-center">
                         <div className="imgContainer lg:w-80 lg:h-40 flex justify-center">
@@ -140,14 +146,14 @@ function AboutMe(){
                         </div>
                         <div className="workContents lg:w-80 !ml-5">
                             <div className="title text-sm lg:text-xl font-regular">
-                                PuzzleAI
+                                {t('aboutme_career_puzzle_title')}
                             </div>
                             <div className="workDescription text-sm lg:text-lg font-thin">
-                                Temporary Application Tester
+                                {t('aboutme_career_puzzle_desc')}
                             </div>
                         </div>
                         <div className="workPeriod text-sm lg:text-lg font-thin">
-                                May 2025 - Jun 2025
+                                {t('aboutme_career_puzzle_date')}
                         </div>
                     </div>
                     <div className="workExp flex items-center !mt-5">
@@ -156,14 +162,14 @@ function AboutMe(){
                         </div>
                         <div className="workContents lg:w-80 !ml-5">
                             <div className="title text-sm lg:text-xl font-regular">
-                                Republic of Korea Army
+                                {t('aboutme_career_military_title')}
                             </div>
                             <div className="workDescription text-sm lg:text-lg font-thin">
-                                Mandatory Military Service
+                                {t('aboutme_career_military_desc')}
                             </div>
                         </div>
                         <div className="workPeriod text-sm lg:text-lg font-thin">
-                                Oct 2021 - Apr 2023
+                                {t('aboutme_career_military_date')}
                         </div>
                     </div>
                     <div className="workExp flex items-center !mt-5">
@@ -172,14 +178,14 @@ function AboutMe(){
                         </div>
                         <div className="workContents lg:w-80 !ml-5">
                             <div className="title text-sm lg:text-xl font-regular">
-                                YoungOne Trading - EPM Network
+                                {t('aboutme_career_youngone_title')}
                             </div>
                             <div className="workDescription text-sm lg:text-lg font-thin">
-                                Temporary Contract Office Clerk
+                                {t('aboutme_career_youngone_desc')}
                             </div>
                         </div>
                         <div className="workPeriod text-sm lg:text-lg font-thin">
-                                Jun 2021 - Aug 2021
+                                {t('aboutme_career_youngone_date')}
                         </div>
                     </div>
                 </div>

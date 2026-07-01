@@ -18,6 +18,7 @@ import project2Img from "../assets/projects/project2.png"
 import project3Img from "../assets/projects/project3.png"
 import project4Img from "../assets/projects/project4.png"
 
+import { useTranslation } from "react-i18next"
 
 const images: { [key: string]: JSX.Element } = {
     project1: <img src={project1Img} alt="Project 1" className="w-80 h-60 lg:w-45 lg:h-40 border object-fit"/>,
@@ -43,23 +44,24 @@ const logos: { [key: string]: JSX.Element } = {
 
 
 function Portfolio() {
+    const { t } = useTranslation();
     return (
         <div className="portfolio">
-            <h1 className="text-4xl text-center font-regular">Portfolio</h1>
-            <p className="text-xl font-thin mt-5 text-center">Here are some of the projects I've worked on:</p>
-            
-            <span className="title text-2xl font-regular">Development Projects</span>
+            <h1 className="text-4xl text-center font-regular">{t("projects_title")}</h1>
+            <p className="text-xl font-thin mt-5 text-center">{t("projects_desc")}</p>
+
+            <span className="title text-2xl font-regular">{t("projects_subtitle")}</span>
             <div className="dev grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 mt-5 mb-10">
                 <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project1}
                     <div>
                         <div>
-                            <h2 className="text-2xl font-semibold">Washare</h2>
-                            <h4 className="text-sm font-regular">Application Development - Android</h4>
+                            <h2 className="text-2xl font-semibold">{t("projects_1_title")}</h2>
+                            <h4 className="text-sm font-regular">{t("projects_1_subtitle")}</h4>
                         </div>
                         
                         <div className="flex flex-row mt-2">
-                            <span className="font-regular">Tech Stack:</span>
+                            <span className="font-regular">{t("projects_stack")}</span>
                             {/* put stack logos here */}
                             <ul className="flex flex-row gap-4 ml-2">
                                 <li>{logos.android}</li>
@@ -67,7 +69,7 @@ function Portfolio() {
                                 <li>{logos.firebase}</li>
                             </ul>
                         </div>
-                        <p className="text-lg font-thin">Washare is a part of team project I involved as a frontend developer, which is a mobile application for sharing carwash pass subscriptions.</p>    
+                        <p className="text-lg font-thin">{t("projects_1_desc")}</p>    
                     </div>
                     
                 </div>
@@ -75,11 +77,11 @@ function Portfolio() {
                     {images.project2}
                     <div>
                         <div>
-                            <h2 className="text-2xl font-semibold">SongBlocker</h2>
-                            <h4 className="text-sm font-regular">Youtube Shorts Extension</h4>
+                            <h2 className="text-2xl font-semibold">{t("projects_2_title")}</h2>
+                            <h4 className="text-sm font-regular">{t("projects_2_subtitle")}</h4>
                         </div>
                         <div className="flex flex-row mt-2">
-                            <span className="font-regular">Tech Stack:</span>
+                            <span className="font-regular">{t("projects_stack")}</span>
                             {/* put stack logos here */}
                             <ul className="flex flex-row gap-4 ml-2">
                                 <li>{logos.javascript}</li>
@@ -87,7 +89,7 @@ function Portfolio() {
                                 <li>{logos.figma}</li>
                             </ul>
                         </div>
-                        <p className="text-lg font-thin">SongBlocker is a chrome extension I made, which designed to block annoying YouTube Shorts.</p>    
+                        <p className="text-lg font-thin">{t("projects_2_desc")}</p>    
                     </div>
                     
                 </div>
@@ -95,11 +97,11 @@ function Portfolio() {
                     {images.project3}
                     <div>
                         <div>
-                            <h2 className="text-2xl font-semibold">FridgeManager</h2>
-                            <h4 className="text-sm font-regular">Advanced Software Development</h4>
+                            <h2 className="text-2xl font-semibold">{t("projects_3_title")}</h2>
+                            <h4 className="text-sm font-regular">{t("projects_3_subtitle")}</h4>
                         </div>
                         <div className="flex flex-row mt-2">
-                            <span className="font-regular">Tech Stack:</span>
+                            <span className="font-regular">{t("projects_stack")}</span>
                             {/* put stack logos here */}
                             <ul className="flex flex-row gap-4 ml-2">
                                 <li>{logos.react}</li>
@@ -107,17 +109,17 @@ function Portfolio() {
                                 <li>{logos.azure}</li>
                             </ul>
                         </div>
-                        <p className="text-lg font-thin">FridgeManager is a web application designed to help users manage their refrigerator inventory and track expiration dates.</p>    
+                        <p className="text-lg font-thin">{t("projects_3_desc")}</p>    
                     </div>
                     
                 </div>
                 <div className="project-card border p-4 rounded-lg shadow-md flex flex-col lg:flex-row gap-4">
                     {images.project4}
                     <div>
-                        <h2 className="text-2xl font-semibold">Self Introduction</h2>
-                        <h4 className="text-sm font-regular">The Webpage You Looking At Right Now</h4>
+                        <h2 className="text-2xl font-semibold">{t("projects_4_title")}</h2>
+                        <h4 className="text-sm font-regular">{t("projects_4_subtitle")}</h4>
                         <div className="flex flex-row mt-2">
-                            <span className="font-regular">Tech Stack:</span>
+                            <span className="font-regular">{t("projects_stack")}</span>
                             {/* put stack logos here */}
                             <ul className="flex flex-row gap-4 ml-2">
                                 <li>{logos.react}</li>
@@ -125,7 +127,7 @@ function Portfolio() {
                                 <li>{logos.typescript}</li>
                             </ul>
                         </div>
-                        <p className="text-lg font-thin">This is a simple self-introduction webpage built with React and TypeScript.</p>
+                        <p className="text-lg font-thin">{t("projects_4_desc")}</p>
                     </div>
                 </div>
                 

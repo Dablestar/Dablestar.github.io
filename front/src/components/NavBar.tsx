@@ -5,25 +5,26 @@ import enFlag from "../assets/navBar/en.png"
 import { useState } from "react"
 import myLogo from "../assets/navBar/myLogo.png"
 import { Trans, useTranslation } from "react-i18next"
+import "../i18n"
 
 type Language = "en" | "ko";
 
 function NavBar({setNavHover}: {setNavHover: (isHover: boolean) => void}){
     const [isHover, setIsHover] = useState(false);
-    const [language, setLanguage] = useState<Language>("en");
+    const {i18n} = useTranslation();
+    const [language, setLanguage] = useState<Language>(i18n.resolvedLanguage as Language || "en");
     const location = useLocation();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const {t, i18n} = useTranslation();
 
     function changeLang(language: Language): Language {
-    if(language === "en") {
-        i18n.changeLanguage("en");
-        return "en"
-    } else{
-        i18n.changeLanguage("ko");
-        return "ko"
+        if(language === "en") {
+            i18n.changeLanguage("en");
+            return "en"
+        } else{
+            i18n.changeLanguage("ko");
+            return "ko"
+        }
     }
-}
 
     const isActive = (path: string) => {
         if (path === "/") return location.pathname === "/";
