@@ -4,14 +4,15 @@ import krFlag from "../assets/navBar/kr.png"
 import enFlag from "../assets/navBar/en.png"
 import { useState } from "react"
 import myLogo from "../assets/navBar/myLogo.png"
+import i18next from "i18next"
 
 type Language = "en" | "kr";
 function changeLang(language: Language): Language {
     if(language === "en") {
-        alert("work in progress");
+        i18next.changeLanguage("en");
         return "en"
     } else{
-        alert("준비중입니다..");
+        i18next.changeLanguage("kr");
         return "kr"
     }
 }

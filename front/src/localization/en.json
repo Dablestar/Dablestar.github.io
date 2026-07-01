@@ -1,0 +1,33 @@
+{
+    "translation":{
+        "home": "Home",
+        "about": "About",
+        "projects": "Projects",
+        "contact": "Contact",
+        "language": "Language",
+        "english": "English",
+        "korean": "Korean",
+        "welcome": "Welcome to my portfolio website!",
+        "home_self_intro": "I am a passionate web developer with experience in building responsive and user-friendly web applications. Explore my projects and feel free to reach out!",
+        "about_me": "About Me",
+        "projects_title": "My Projects",
+        "contact_title": "Contact Me",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "send": "Send",
+        "footer_text": "© 2025-2026 Dablestar. All rights reserved.",
+        "home_table_version_history": "Version History",
+        "home_table_version": "Version",
+        "home_table_description": "Description",
+        "home_table_date": "Date",
+        "home_table_v1.0.0": "Initial release of the portfolio website",
+        "home_table_v1.0.1": "Added new project showcase section",
+        "home_table_v1.0.2": "Improved responsive design for mobile devices",
+        "home_table_v1.0.3": "Fixed minor bugs and improved performance",
+        "home_table_v1.0.4": "Added contact form functionality",
+        "home_table_v1.0.5": "Updated project descriptions and images",
+        "home_table_v1.0.6": "Applied Responsive Design to Navigation Menu and Home",
+        "home_table_v1.0.7": "Fixed Threads functionality"
+    }
+}
